@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'ArabicDubber_APK_Starter_V3.zip'
+      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
@@ -42,7 +43,7 @@ jobs:
           set -euo pipefail
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)
           test -n "$SDKMANAGER" || { echo "Android sdkmanager was not found"; exit 1; }
-          yes | "$SDKMANAGER" --licenses
+          yes | "$SDKMANAGER" --licenses || true
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build Android APK
         shell: bash
